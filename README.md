@@ -19,9 +19,9 @@ every morning. Built with Python, DuckDB, BigQuery, dbt, GitHub Actions and Look
 All findings are associations in one 7-week period, not proof of cause.
 Details: [`docs/05_insights.md`](docs/05_insights.md).
 
-![Operations overview](docs\images\dashboard_operations_overview.png) 
+![Operations overview](docs/images/dashboard_operations_overview.png) 
 
-![Next-7-days outlook](docs\images\dashboard_next_7_days.png)
+![Next-7-days outlook](docs/images/dashboard_next_7_days.png)
 
 ## Architecture
 ```mermaid
