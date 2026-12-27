@@ -21,5 +21,4 @@
 
 **Caveats.** Association only; about 7 weeks of mostly dry weather; weather matched to a 55 km grid cell; 8.6% of orders could not be matched to weather.
 
-**Links.** Dashboard: https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1.
-           dbt docs: https://nithin-krishna-molaganuru.github.io/weather-delivery-risk/
+**Links.** Dashboard: add the public link. dbt docs: https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/

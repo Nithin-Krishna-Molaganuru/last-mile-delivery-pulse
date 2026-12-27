@@ -1,15 +1,15 @@
 # Last-Mile Delivery Pulse: Weather-Driven Delivery Risk Pipeline
 
-![CI](https://github.com/Nithin-Krishna-Molaganuru/weather-delivery-risk/actions/workflows/ci.yml/badge.svg)
-![Daily pipeline](https://github.com/Nithin-Krishna-Molaganuru/weather-delivery-risk/actions/workflows/daily.yml/badge.svg)
+![CI](https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse/actions/workflows/ci.yml/badge.svg)
+![Daily pipeline](https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse/actions/workflows/daily.yml/badge.svg)
 
 An automated analytics pipeline that links **43,739 last-mile delivery orders (Feb to Apr 2022)** to hourly weather from
 [Open-Meteo](https://open-meteo.com), tests whether weather explains late deliveries, and refreshes a 7-day weather outlook
 every morning. Built with Python, DuckDB, BigQuery, dbt, GitHub Actions and Looker Studio, using free tiers only.
 
 **Live links**
-- Dashboard (Looker Studio): https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1
-- dbt docs and lineage graph: https://nithin-krishna-molaganuru.github.io/Last-Mile-Delivery-Pulse---Weather-Driven-Delivery-Risk-Pipeline/
+- Dashboard (Looker Studio): `ADD_YOUR_PUBLIC_LOOKER_STUDIO_LINK_HERE`
+- dbt docs and lineage graph: https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
 - Project documents: [`docs/`](docs/)
 
 ## Headline findings
@@ -17,9 +17,6 @@ every morning. Built with Python, DuckDB, BigQuery, dbt, GitHub Actions and Look
 2. **Order hour is the biggest lever.** Hours 19 to 21 average 146 to 149 min (58 to 60% on time); hours 8 to 10 average about 93 min (98 to 99% on time). 72% of orders are placed between 17:00 and 23:59.
 3. **Grocery is a separate, fast service:** 2,691 orders, 26.5 min, 100% on time, against 131.4 min and 75.43% for all other orders. The blended on-time rate is 76.95%.
 All findings are associations in one 7-week period, not proof of cause. Details: [`docs/05_insights.md`](docs/05_insights.md).
-![Operations overview](docs/images/dashboard_operations_overview.png)
-![Next 7 days outlook](docs/images/dashboard_next_7_days.png)
-![Lineage graph](docs/images/lineage_graph.png)
 
 ## Architecture
 ```mermaid
