@@ -16,7 +16,12 @@ every morning. Built with Python, DuckDB, BigQuery, dbt, GitHub Actions and Look
 1. **No detectable weather effect.** Against clear weather, rain (533 orders) is +1.35 min (95% interval +/-4.58) and extreme heat of 38 C or more is within about +/-0.5 min. The weather band is associated with 0.02% of the variation in delivery time; order hour is associated with 13.52%.
 2. **Order hour is the biggest lever.** Hours 19 to 21 average 146 to 149 min (58 to 60% on time); hours 8 to 10 average about 93 min (98 to 99% on time). 72% of orders are placed between 17:00 and 23:59.
 3. **Grocery is a separate, fast service:** 2,691 orders, 26.5 min, 100% on time, against 131.4 min and 75.43% for all other orders. The blended on-time rate is 76.95%.
-All findings are associations in one 7-week period, not proof of cause. Details: [`docs/05_insights.md`](docs/05_insights.md).
+All findings are associations in one 7-week period, not proof of cause.
+Details: [`docs/05_insights.md`](docs/05_insights.md).
+
+![Operations overview](docs\images\dashboard_operations_overview.png) 
+
+![Next-7-days outlook](docs\images\dashboard_next_7_days.png)
 
 ## Architecture
 ```mermaid
