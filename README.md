@@ -8,7 +8,7 @@ An automated analytics pipeline that links **43,739 last-mile delivery orders (F
 every morning. Built with Python, DuckDB, BigQuery, dbt, GitHub Actions and Looker Studio, using free tiers only.
 
 **Live links**
-- Dashboard (Looker Studio): `ADD_YOUR_PUBLIC_LOOKER_STUDIO_LINK_HERE`
+- Dashboard (Looker Studio): https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1
 - dbt docs and lineage graph: https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
 - Project documents: [`docs/`](docs/)
 
