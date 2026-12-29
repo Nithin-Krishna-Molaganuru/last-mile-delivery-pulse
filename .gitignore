@@ -9,6 +9,7 @@ keys/*
 data/*
 !data/.gitkeep
 !data/raw/
+dbt_project/.user.yml
 *.duckdb
 
 # Python
