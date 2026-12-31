@@ -1,9 +1,23 @@
 # Career pack: Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)
 
+> **Project:** Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)  
+> **Release:** v1.0.1 | **Last updated:** 2026-12-29  
+> **Repository:** https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse  
+> **Dashboard:** https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1  
+> **dbt docs:** https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+
 All numbers below come from code runs in this project. Replace nothing with a number you have not seen in your own results.
 
+## 0. Portfolio links (put these on your resume, LinkedIn and applications)
+| What | Link |
+|---|---|
+| GitHub repository | https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse |
+| Live dashboard (Looker Studio) | https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1 |
+| dbt docs and lineage graph | https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/ |
+| Executive summary | `docs/04_executive_summary.md` in the repository |
+
 ## 1. Resume bullets (pick 5 or 6)
-- Built an automated ELT pipeline (Python, DuckDB, BigQuery, dbt, GitHub Actions) linking **43,739 delivery orders** to hourly Open-Meteo weather for **29 grid cells**, with a 7-day forecast refreshed every morning at 08:00 IST.
+- Built an automated ELT pipeline (Python, DuckDB, BigQuery, dbt, GitHub Actions) linking **43,739 delivery orders** to hourly Open-Meteo weather for **29 grid cells**, with a 7-day forecast refreshed daily by a scheduled GitHub Actions run.
 - Modelled a dbt star schema (**11 models, 1 seed, 69 data tests** including singular and custom generic tests); the fact table reconciles to staging with **zero difference** in rows and delivery minutes, and the order-to-weather join has no fan-out.
 - Engineered idempotent ingestion with retries, timeouts, polite request pacing, primary-key upserts on DuckDB and partition-replace load jobs on BigQuery, covered by **13 pytest tests**.
 - Analysed weather against delivery time with 95% intervals and variance shares: rain **+1.35 min (+/-4.58)** on 533 orders and the weather band explained **0.02%** of variation, against **13.5%** for order hour; reported the null result honestly.
@@ -12,7 +26,7 @@ All numbers below come from code runs in this project. Replace nothing with a nu
 
 ## 2. LinkedIn project description
 **Last-Mile Delivery Pulse: does weather really cause late deliveries?**
-I built an end-to-end analytics pipeline to test a common operations belief: that weather drives late deliveries. It links 43,739 orders to hourly Open-Meteo weather, builds a tested dbt star schema on BigQuery, refreshes a 7-day outlook every morning with GitHub Actions, and serves a Looker Studio dashboard. The answer on this data was no: weather explained 0.02% of the variation in delivery time, while order hour explained 13.5% and the Grocery service was a separate, much faster operation. Everything runs on free tiers, is tested, and is documented, with a public dbt docs site. Stack: Python, dbt, BigQuery, DuckDB, GitHub Actions, Looker Studio. Links: repository, dashboard, dbt docs.
+I built an end-to-end analytics pipeline to test a common operations belief: that weather drives late deliveries. It links 43,739 orders to hourly Open-Meteo weather, builds a tested dbt star schema on BigQuery, refreshes a 7-day outlook every morning with GitHub Actions, and serves a Looker Studio dashboard. The answer on this data was no: weather explained 0.02% of the variation in delivery time, while order hour explained 13.5% and the Grocery service was a separate, much faster operation. Everything runs on free tiers, is tested, and is documented, with a public dbt docs site. Stack: Python, dbt, BigQuery, DuckDB, GitHub Actions, Looker Studio. Links: repository https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse | dashboard https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1 | dbt docs https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
 
 ### Three-post series outline
 1. **The null result.** Hook: "I expected weather to explain late deliveries. It explained 0.02%." Show the weather-band table with intervals, say what that does and does not prove, and what I checked (grocery split, evening peak).
@@ -43,7 +57,7 @@ I built an end-to-end analytics pipeline to test a common operations belief: tha
 9. **What data-quality problems did you find?** Invalid store coordinates (3,693), placeholder `NaN` text (91), midnight pickup times (828), agent ratings above 5 and ages under 18. I flagged and kept them, and fixed what was clearly wrong.
 10. **How do you handle API limits?** Open-Meteo's free tier allows fewer than 10,000 calls a day; the pipeline uses about 58. Calls have timeouts, retries with growing waits, and a pause between calls. Weather is fetched per 0.5 degree cell, not per order.
 11. **Why 0.5 degree grid cells?** The orders have 388 distinct store coordinates but weather varies slowly, so 29 cells cut API calls while keeping the weather representative; the cost is a coarser match.
-12. **How is the pipeline scheduled?** A GitHub Actions workflow runs at 02:30 UTC (08:00 IST) with a manual trigger, and fails loudly if any step or test fails.
+12. **How is the pipeline scheduled?** A GitHub Actions cron schedule (02:30 UTC) starts it daily, with a manual trigger, and it fails loudly if any step or test fails. GitHub can start scheduled runs a little late, so I do not promise a clock time.
 13. **How are secrets handled?** The service-account key is a GitHub Actions secret written to a file during the run and deleted at the end; `.env` and key files are git-ignored.
 14. **What are BigQuery basics you used?** Datasets and tables, load jobs, partitioned tables, on-demand query pricing by bytes processed, and the no-card sandbox with its limits.
 15. **What did the sandbox force you to change?** No DML or streaming, so raw data uses load jobs and the incremental model is a table there; tables expire after 60 days, so the daily run rebuilds everything.
@@ -61,9 +75,9 @@ Tips: say it once, calmly, then move to the project; do not apologise; end with 
 ## 7. Two-week plan
 | Day | Task |
 |---|---|
-| 1 | Fix the five dashboard items, add the public link to the README, save four screenshots into `docs/images/` |
-| 2 | Run the BigQuery checks for the weather difference between pulls and freeze a snapshot if needed |
-| 3 | Push all documents; check the README renders (Mermaid diagram, badges) |
+| 1 | Open the repository, dashboard and docs links in an incognito window and fix anything that looks wrong |
+| 2 | Add the three links to your resume and LinkedIn Featured section; pin the repository on GitHub |
+| 3 | Publish release v1.0.1 and check the README renders (diagram, badges, screenshots) |
 | 4 | Record a 3 to 5 minute screen walkthrough of the dashboard and the docs site |
 | 5 | Update the resume with the chosen bullets; add the project link and the dbt docs link |
 | 6 | Rewrite the LinkedIn About and add the project; post 1 |

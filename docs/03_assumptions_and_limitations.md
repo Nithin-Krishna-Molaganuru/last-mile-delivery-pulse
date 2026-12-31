@@ -1,5 +1,11 @@
 # Assumptions, data-quality findings and limitations
 
+> **Project:** Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)  
+> **Release:** v1.0.1 | **Last updated:** 2026-12-29  
+> **Repository:** https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse  
+> **Dashboard:** https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1  
+> **dbt docs:** https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+
 ## 1. Assumptions log
 | ID | Assumption or decision | Status |
 |---|---|---|
@@ -18,6 +24,7 @@
 | A-13 | No weather band showed a delay effect, so none is marked adverse and forecast flags stay at 0 | Accepted |
 | A-14 | BigQuery sandbox limits: no DML or streaming, tables expire after 60 days, 10 GiB lifetime storage. Raw data is loaded with load jobs, everything is rebuilt daily, and the incremental model is a table on BigQuery | Accepted |
 | A-15 | Open-Meteo's 2022 values changed slightly between pulls (hours at 38 C or more: 839 vs 885; extreme-heat orders 769 vs 824). The pipeline now loads a frozen snapshot (`data/raw/weather_hourly_historical_snapshot.csv`, pulled on 2026-12-16) instead of re-pulling; results match Phase 5 again | Resolved |
+| A-16 | The daily workflow is scheduled for 02:30 UTC and can also be started by hand. GitHub may start scheduled runs later than the scheduled time, so documents do not promise a clock time | Accepted |
 
 ## 2. Data-quality findings
 | Finding | Count | Handling |
@@ -43,5 +50,14 @@
 - **Dataset provenance.** The data's collection method is not documented.
 
 ## 4. Open items
-1. Investigate the alternating-day pattern before acting on weekday differences.
-2. Add the public dashboard link to the README.
+1. Investigate the alternating-day order-volume pattern before acting on weekday differences.
+2. Re-test the weather question with a full year of orders, including the wet season, when such data is available.
+
+## 5. Resolved since the first complete version
+| Item | Resolution |
+|---|---|
+| Weather values differed between API pulls (A-15) | Frozen snapshot committed in `data/raw/`; results match the Phase 5 analysis again |
+| Public dashboard link missing | Link added to the README and the executive summary |
+| Repository renamed | Badges, docs-site link and executive summary updated to `last-mile-delivery-pulse` |
+| Licence not shown by GitHub | MIT `LICENSE` file added |
+| Cache and stray files tracked in the repository | Removed |
