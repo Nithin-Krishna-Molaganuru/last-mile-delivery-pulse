@@ -1,5 +1,11 @@
 # Data dictionary
 
+> **Project:** Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)  
+> **Release:** v1.0.1 | **Last updated:** 2026-12-29  
+> **Repository:** https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse  
+> **Dashboard:** https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1  
+> **dbt docs:** https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+
 Project: Weather-Driven Delivery Risk. Layers: `raw` (loaded unchanged), `staging` (cleaned), `intermediate` (joined),
 `marts` (reporting star schema), `reference` (seed). Column descriptions for models come from the dbt YAML files, so this
 page and the dbt docs site always agree.

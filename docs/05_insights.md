@@ -1,6 +1,12 @@
 # Phase 5: Business insights (BRD BR-03 to BR-06)
 
-All numbers come from `docs/phase5_results.txt`, produced by `scripts/run_analysis.py` on the marts.
+> **Project:** Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)  
+> **Release:** v1.0.1 | **Last updated:** 2026-12-29  
+> **Repository:** https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse  
+> **Dashboard:** https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1  
+> **dbt docs:** https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+
+All numbers come from `docs/phase5_results.txt`, produced by `scripts/run_analysis.py` on the marts. They use the frozen 2022 weather snapshot, so they match the live dashboard.
 Every finding is an **association in 2022 order data, not proof of cause**.
 Reconciliation: Q2 band totals equal `fact_deliveries` (43,739 orders, 5,463,248 delivery minutes).
 
@@ -51,7 +57,7 @@ Grocery service, and a few locations matter far more.
 - **Caveat:** the gap is small, and the data cannot say why these orders differ.
 
 ### 7. The 7-day outlook flags nothing, by design (Q10)
-- Snapshot of 2026-12-16: 203 location-days over 7 days, 0 flagged (no band is marked adverse), none at 38 C or more (hottest 36.0 C, 19.0N 73.0E on 2026-12-20), and 14 location-days with rain forecast.
+- Snapshot of the 2026-12-16 run (the live dashboard page updates daily): 203 location-days over 7 days, 0 flagged (no band is marked adverse), none at 38 C or more (hottest 36.0 C, 19.0N 73.0E on 2026-12-20), and 14 location-days with rain forecast.
 - **Action:** show the outlook on the dashboard as information only. Do not change dispatch based on it.
 - **Caveat:** the forecast is for December while the history covers Feb to Apr, a seasonal mismatch, and no band was ever shown to be risky.
 

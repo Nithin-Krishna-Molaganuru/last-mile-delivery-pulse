@@ -1,5 +1,11 @@
 # Executive summary: does weather drive late deliveries?
 
+> **Project:** Last-Mile Delivery Pulse (weather-driven delivery risk pipeline)  
+> **Release:** v1.0.1 | **Last updated:** 2026-12-29  
+> **Repository:** https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse  
+> **Dashboard:** https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1  
+> **dbt docs:** https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+
 **Question.** Operations suspected that weather causes late deliveries. We linked 43,739 orders (11 Feb to 6 Apr 2022) to hourly weather from Open-Meteo at the store's location and tested the idea.
 
 **Answer.** On this data, no. Compared with clear weather, rain (533 orders) added +1.35 minutes (95% interval +/-4.58) and extreme heat of 38 C or more changed delivery time by less than about half a minute, both within normal variation. The weather band is associated with 0.02% of the variation in delivery time. Order hour is associated with 13.52%.
@@ -17,8 +23,12 @@
 5. Fix coordinate capture at the source (8.4% of orders have invalid store coordinates).
 6. Re-test with a full year of orders, including the wet season, before concluding that weather never matters.
 
-**What was built.** An automated pipeline that loads orders and weather daily, tests the data (69 automatic tests plus 13 code tests), publishes a documented model (dbt docs site) and feeds a two-page dashboard: operations overview and a 7-day weather outlook. It runs for free on GitHub Actions and the BigQuery sandbox.
+**What was built.** An automated pipeline that loads orders and weather daily, tests the data (69 automatic tests plus 13 code tests), publishes a documented model (dbt docs site) and feeds a two-page dashboard: operations overview and a 7-day weather outlook. It runs for free on GitHub Actions and the BigQuery sandbox, on a daily schedule with a manual trigger.
 
 **Caveats.** Association only; about 7 weeks of mostly dry weather; weather matched to a 55 km grid cell; 8.6% of orders could not be matched to weather.
 
-**Links.** Dashboard: add the public link. dbt docs: https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+**Links.**
+- Dashboard: https://datastudio.google.com/reporting/73449615-e042-49d7-b211-8af938e6b5e1
+- dbt docs and lineage graph: https://nithin-krishna-molaganuru.github.io/last-mile-delivery-pulse/
+- Repository: https://github.com/Nithin-Krishna-Molaganuru/last-mile-delivery-pulse
+- Full documentation index: `docs/README.md`
